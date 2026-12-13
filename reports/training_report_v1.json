@@ -1,0 +1,57 @@
+{
+  "model_version": "v1",
+  "trained_at": "2026-12-12T20:41:27",
+  "model_type": "IsolationForest",
+  "sklearn_version": "1.9.1",
+  "params": {
+    "n_estimators": 300,
+    "max_samples": 256,
+    "contamination": 0.03,
+    "random_state": 42
+  },
+  "n_training_records": 2590,
+  "training_window": [
+    "2026-08-03",
+    "2026-10-01"
+  ],
+  "n_features": 21,
+  "features": [
+    "log_total_events",
+    "log_download_mb",
+    "log_upload_mb",
+    "failed_logins",
+    "denied_accesses",
+    "after_hours_ratio",
+    "night_events",
+    "sensitive_ratio",
+    "out_of_role_accesses",
+    "unique_ips",
+    "unique_locations",
+    "new_ip_count",
+    "new_location_count",
+    "new_resource_count",
+    "total_events_z",
+    "download_mb_z",
+    "upload_mb_z",
+    "after_hours_events_z",
+    "failed_logins_z",
+    "sensitive_accesses_z",
+    "download_mb_peer_z"
+  ],
+  "calibration": {
+    "a_median": -0.17923540736570265,
+    "a_top": 0.0679781252485975,
+    "top_percentile": 99.5,
+    "train_anomaly_rate": 0.030115830115830116
+  },
+  "training_anomaly_rate": 0.0301,
+  "training_ml_score_percentiles": {
+    "50": 0.0,
+    "90": 29.15,
+    "95": 44.3,
+    "99": 79.97,
+    "100": 100.0
+  },
+  "labels_used_for_training": false,
+  "holdout_anomaly_rate": 0.049
+}

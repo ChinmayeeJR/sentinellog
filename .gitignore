@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated at runtime: a fresh clone rebuilds all of these on first launch
+# (streamlit run app.py self-bootstraps: generate -> ingest -> train -> score, about 60 s)
+data/sentinellog.db
+data/sentinellog.db-*
+data/synthetic/
+data/processed/
+data/raw/
+data/external/
+data/rule_overrides.json
+models/*.joblib
+logs/
+
+# Local secrets / editor files
+.streamlit/secrets.toml
+.env
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,240 @@
+{
+  "generated_at": "2026-12-12T21:33:44",
+  "data_notice": "SYNTHETIC DATA \u2014 prototype demonstration",
+  "employee": {
+    "employee_id": "EMP023",
+    "name": "Kavya Agarwal",
+    "role": "Financial Analyst",
+    "department": "Finance",
+    "office": "Pune",
+    "schedule": "09:00\u201318:00"
+  },
+  "activity_date": "2026-10-23",
+  "risk": {
+    "risk_score": 100.0,
+    "risk_category": "CRITICAL",
+    "ml_score": 100.0,
+    "rule_score": 100.0,
+    "ml_contribution": 50.0,
+    "rule_contribution": 50.0,
+    "formula": "0.5 \u00d7 ML (100.0) + 0.5 \u00d7 Rules (100.0) = 100.0"
+  },
+  "confidence": {
+    "score": 100.0,
+    "label": "HIGH",
+    "families": [
+      "ml",
+      "volume",
+      "novelty",
+      "context"
+    ],
+    "agreement": 1.0,
+    "concordance": 1.0,
+    "reliability": 1.0,
+    "history_days": 30
+  },
+  "model": {
+    "version": "v2",
+    "ml_score": 100.0,
+    "decision_score": -0.24826,
+    "beyond_boundary": true,
+    "top_drivers": [
+      {
+        "feature": "after_hours_events_z",
+        "value": 21.5,
+        "training_median": 0.0,
+        "deviation": 50.01
+      },
+      {
+        "feature": "upload_mb_z",
+        "value": 25.0,
+        "training_median": 0.0,
+        "deviation": 39.64
+      },
+      {
+        "feature": "new_resource_count",
+        "value": 2.0,
+        "training_median": 0.0,
+        "deviation": 39.21
+      },
+      {
+        "feature": "out_of_role_accesses",
+        "value": 11.0,
+        "training_median": 0.0,
+        "deviation": 33.42
+      },
+      {
+        "feature": "after_hours_ratio",
+        "value": 0.448,
+        "training_median": 0.0,
+        "deviation": 25.08
+      }
+    ]
+  },
+  "triggered_rules": [
+    {
+      "rule_id": "R1",
+      "rule_name": "Unusual data download volume",
+      "family": "volume",
+      "severity": "HIGH",
+      "contribution": 30.0,
+      "condition": "download_mb_z \u2265 3.5 AND download_mb \u2265 200",
+      "evidence": "Downloaded 1,462 MB in 44 downloads vs a personal median of 19.1 MB/day (robust z = 25.0; role peer z = 25.0)."
+    },
+    {
+      "rule_id": "R9",
+      "rule_name": "Unusual upload / data transfer",
+      "family": "volume",
+      "severity": "HIGH",
+      "contribution": 25.0,
+      "condition": "external_upload_mb \u2265 1 (unsanctioned destination)",
+      "evidence": "Uploaded 1,363 MB to an unsanctioned external destination (total uploads 1,375 MB)."
+    },
+    {
+      "rule_id": "R4",
+      "rule_name": "First-time resource access",
+      "family": "novelty",
+      "severity": "HIGH",
+      "contribution": 20.0,
+      "condition": "new_resource_count \u2265 1",
+      "evidence": "First-ever access to 2 resource(s): ext_personal_cloud, repo_core_platform (1 CONFIDENTIAL/RESTRICTED)."
+    },
+    {
+      "rule_id": "R7",
+      "rule_name": "Sensitive resource access",
+      "family": "context",
+      "severity": "HIGH",
+      "contribution": 20.0,
+      "condition": "out_of_role_sensitive \u2265 1",
+      "evidence": "11 access(es) to CONFIDENTIAL/RESTRICTED resources outside the role's permission set: repo_core_platform."
+    },
+    {
+      "rule_id": "R6",
+      "rule_name": "Excessive access frequency",
+      "family": "volume",
+      "severity": "HIGH",
+      "contribution": 15.0,
+      "condition": "total_events_z \u2265 3.5 AND total_events \u2265 1.5\u00d7 median",
+      "evidence": "96 events vs a personal median of 42 (2.3\u00d7, robust z = 10.4)."
+    },
+    {
+      "rule_id": "R5",
+      "rule_name": "Unusual login hours",
+      "family": "context",
+      "severity": "MEDIUM",
+      "contribution": 9.0,
+      "condition": "after_hours_events \u2265 5 AND after_hours_events_z \u2265 3.0",
+      "evidence": "43 events outside the personal schedule vs a median of 0.0 (robust z = 21.5); activity spanned 08:00\u201322:59."
+    }
+  ],
+  "behaviour_comparison": [
+    {
+      "feature": "download_mb",
+      "label": "Data downloaded",
+      "unit": "MB",
+      "today": 1461.66,
+      "personal_median": 19.11,
+      "robust_z": 25.0,
+      "peer_z": 25.0,
+      "ratio": 76.5
+    },
+    {
+      "feature": "upload_mb",
+      "label": "Data uploaded",
+      "unit": "MB",
+      "today": 1375.45,
+      "personal_median": 1.24,
+      "robust_z": 25.0,
+      "peer_z": null,
+      "ratio": 1113.7
+    },
+    {
+      "feature": "total_events",
+      "label": "Access events",
+      "unit": "events",
+      "today": 96.0,
+      "personal_median": 42.0,
+      "robust_z": 10.41,
+      "peer_z": 8.77,
+      "ratio": 2.3
+    },
+    {
+      "feature": "after_hours_events",
+      "label": "After-hours events",
+      "unit": "events",
+      "today": 43.0,
+      "personal_median": 0.0,
+      "robust_z": 21.5,
+      "peer_z": 21.5,
+      "ratio": null
+    },
+    {
+      "feature": "sensitive_accesses",
+      "label": "Sensitive-resource accesses",
+      "unit": "accesses",
+      "today": 70.0,
+      "personal_median": 26.0,
+      "robust_z": 9.89,
+      "peer_z": 8.6,
+      "ratio": 2.7
+    },
+    {
+      "feature": "failed_logins",
+      "label": "Failed logins",
+      "unit": "attempts",
+      "today": 0.0,
+      "personal_median": 0.0,
+      "robust_z": 0.0,
+      "peer_z": null,
+      "ratio": null
+    },
+    {
+      "feature": "denied_accesses",
+      "label": "Denied access attempts",
+      "unit": "attempts",
+      "today": 0.0,
+      "personal_median": 0.0,
+      "robust_z": 0.0,
+      "peer_z": null,
+      "ratio": null
+    },
+    {
+      "feature": "unique_resources",
+      "label": "Distinct resources",
+      "unit": "resources",
+      "today": 6.0,
+      "personal_median": 4.0,
+      "robust_z": 2.0,
+      "peer_z": null,
+      "ratio": 1.5
+    }
+  ],
+  "activity": {
+    "total_events": 96,
+    "download_mb": 1461.66,
+    "upload_mb": 1375.45,
+    "external_upload_mb": 1363.37,
+    "unique_ips": 1,
+    "unique_locations": 1,
+    "new_ips": "",
+    "new_locations": "",
+    "new_resources": "ext_personal_cloud;repo_core_platform",
+    "out_of_role_resources": "repo_core_platform",
+    "first_hour": 8,
+    "last_hour": 22
+  },
+  "recommended_actions": [
+    "Pattern consistent with DATA STAGING AND EXFILTRATION (download spike + upload): involve Legal/HR per policy before contacting the employee.",
+    "Open a priority incident and notify the incident-response lead (target: within 1 hour).",
+    "Preserve evidence: export the raw events for this user-day before any remediation.",
+    "With proper authorisation, consider temporarily restricting the account's access to sensitive resources while the review is under way.",
+    "Identify which datasets were downloaded and whether they left the corporate environment.",
+    "Identify the upload destination and content; correlate with proxy / DLP logs where available.",
+    "Ask the resource owner whether the employee has a business need for the newly accessed resource(s).",
+    "Review access entitlements: sensitive resources outside the role's permission set were accessed.",
+    "Review the activity timeline for signs of scripted or automated access.",
+    "Check whether after-hours work was approved or expected (on-call, deadline, travel time zone)."
+  ],
+  "narrative": "On 2026-10-23, Kavya Agarwal (EMP023, Financial Analyst, Finance, Pune) generated activity scored 100/100 \u2014 CRITICAL risk \u2014 with HIGH confidence (100%).\n\nThe Isolation Forest model (v2) rated this user-day 100/100, beyond its learned anomaly boundary, contributing 50.0 points. 6 of 9 detection rules fired, contributing 50.0 points (0.5 \u00d7 ML (100.0) + 0.5 \u00d7 Rules (100.0) = 100.0).\n\nEvidence from the rule engine:\n  \u2022 Unusual data download volume [HIGH, +30]: Downloaded 1,462 MB in 44 downloads vs a personal median of 19.1 MB/day (robust z = 25.0; role peer z = 25.0).\n  \u2022 Unusual upload / data transfer [HIGH, +25]: Uploaded 1,363 MB to an unsanctioned external destination (total uploads 1,375 MB).\n  \u2022 First-time resource access [HIGH, +20]: First-ever access to 2 resource(s): ext_personal_cloud, repo_core_platform (1 CONFIDENTIAL/RESTRICTED).\n  \u2022 Sensitive resource access [HIGH, +20]: 11 access(es) to CONFIDENTIAL/RESTRICTED resources outside the role's permission set: repo_core_platform.\n  \u2022 Excessive access frequency [HIGH, +15]: 96 events vs a personal median of 42 (2.3\u00d7, robust z = 10.4).\n  \u2022 Unusual login hours [MEDIUM, +9]: 43 events outside the personal schedule vs a median of 0.0 (robust z = 21.5); activity spanned 08:00\u201322:59.\n\nCompared with this employee's own history (30 prior active days), the largest deviations were: data downloaded 1,461.7 MB vs personal median 19.1 (robust z +25.0, peer z +25.0); data uploaded 1,375.5 MB vs personal median 1.2 (robust z +25.0); access events 96.0 events vs personal median 42.0 (robust z +10.4, peer z +8.8); after-hours events 43.0 events vs personal median 0.0 (robust z +21.5, peer z +21.5); sensitive-resource accesses 70.0 accesses vs personal median 26.0 (robust z +9.9, peer z +8.6).\n\nConfidence: 4 independent signal families support the verdict (ml, volume, novelty, context); the ML model and rules agree (concordance 1.00); baseline maturity 30 days (reliability 1.00).\n\nThis assessment is decision support for a human analyst, not proof of malicious intent.",
+  "disclaimer": "SentinelLog is decision support. This report highlights evidence for a human analyst; it is not proof of malicious intent. All data in this prototype is SYNTHETIC."
+}

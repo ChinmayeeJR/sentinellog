@@ -1,0 +1,260 @@
+{
+  "generated_at": "2026-12-12T21:33:44",
+  "data_notice": "SYNTHETIC DATA \u2014 prototype demonstration",
+  "employee": {
+    "employee_id": "EMP031",
+    "name": "Priya Shetty",
+    "role": "HR Manager",
+    "department": "HR",
+    "office": "Pune",
+    "schedule": "08:00\u201317:00"
+  },
+  "activity_date": "2026-10-05",
+  "risk": {
+    "risk_score": 100.0,
+    "risk_category": "CRITICAL",
+    "ml_score": 100.0,
+    "rule_score": 100.0,
+    "ml_contribution": 50.0,
+    "rule_contribution": 50.0,
+    "formula": "0.5 \u00d7 ML (100.0) + 0.5 \u00d7 Rules (100.0) = 100.0"
+  },
+  "confidence": {
+    "score": 100.0,
+    "label": "HIGH",
+    "families": [
+      "ml",
+      "volume",
+      "novelty",
+      "context"
+    ],
+    "agreement": 1.0,
+    "concordance": 1.0,
+    "reliability": 1.0,
+    "history_days": 30
+  },
+  "model": {
+    "version": "v2",
+    "ml_score": 100.0,
+    "decision_score": -0.27869,
+    "beyond_boundary": true,
+    "top_drivers": [
+      {
+        "feature": "unique_locations",
+        "value": 2.0,
+        "training_median": 1.0,
+        "deviation": 99.0
+      },
+      {
+        "feature": "night_events",
+        "value": 44.0,
+        "training_median": 0.0,
+        "deviation": 92.18
+      },
+      {
+        "feature": "denied_accesses",
+        "value": 10.0,
+        "training_median": 0.0,
+        "deviation": 68.49
+      },
+      {
+        "feature": "new_resource_count",
+        "value": 3.0,
+        "training_median": 0.0,
+        "deviation": 58.81
+      },
+      {
+        "feature": "after_hours_events_z",
+        "value": 22.0,
+        "training_median": 0.0,
+        "deviation": 51.17
+      }
+    ]
+  },
+  "triggered_rules": [
+    {
+      "rule_id": "R3",
+      "rule_name": "First-time location",
+      "family": "novelty",
+      "severity": "HIGH",
+      "contribution": 25.0,
+      "condition": "new_location_count \u2265 1",
+      "evidence": "First activity ever from: Frankfurt, DE \u2014 outside the home country."
+    },
+    {
+      "rule_id": "R4",
+      "rule_name": "First-time resource access",
+      "family": "novelty",
+      "severity": "HIGH",
+      "contribution": 20.0,
+      "condition": "new_resource_count \u2265 1",
+      "evidence": "First-ever access to 3 resource(s): db_prod_replica, repo_core_platform, repo_mobile_app (3 CONFIDENTIAL/RESTRICTED)."
+    },
+    {
+      "rule_id": "R7",
+      "rule_name": "Sensitive resource access",
+      "family": "context",
+      "severity": "HIGH",
+      "contribution": 20.0,
+      "condition": "out_of_role_sensitive \u2265 1",
+      "evidence": "14 access(es) to CONFIDENTIAL/RESTRICTED resources outside the role's permission set: db_prod_replica, repo_core_platform, repo_mobile_app."
+    },
+    {
+      "rule_id": "R8",
+      "rule_name": "Multiple failed login / access attempts",
+      "family": "context",
+      "severity": "HIGH",
+      "contribution": 20.0,
+      "condition": "failed_logins \u2265 10 OR denied_accesses \u2265 5",
+      "evidence": "5 failed login(s) and 10 denied access attempt(s) (personal median 0.0 failures/day)."
+    },
+    {
+      "rule_id": "R1",
+      "rule_name": "Unusual data download volume",
+      "family": "volume",
+      "severity": "MEDIUM",
+      "contribution": 18.0,
+      "condition": "download_mb_z \u2265 3.5 AND download_mb \u2265 200",
+      "evidence": "Downloaded 291 MB in 10 downloads vs a personal median of 5.1 MB/day (robust z = 25.0; role peer z = 25.0)."
+    },
+    {
+      "rule_id": "R5",
+      "rule_name": "Unusual login hours",
+      "family": "context",
+      "severity": "HIGH",
+      "contribution": 15.0,
+      "condition": "night_events \u2265 5",
+      "evidence": "44 events between 00:00 and 05:00 (first activity at 01:00); 44 events outside the personal schedule."
+    },
+    {
+      "rule_id": "R2",
+      "rule_name": "First-time IP address",
+      "family": "novelty",
+      "severity": "MEDIUM",
+      "contribution": 9.0,
+      "condition": "new_ip_count \u2265 1",
+      "evidence": "1 never-before-seen IP address(es): 185.208.17.116."
+    },
+    {
+      "rule_id": "R6",
+      "rule_name": "Excessive access frequency",
+      "family": "volume",
+      "severity": "MEDIUM",
+      "contribution": 9.0,
+      "condition": "total_events_z \u2265 3.5 AND total_events \u2265 1.5\u00d7 median",
+      "evidence": "83 events vs a personal median of 40 (2.1\u00d7, robust z = 5.8)."
+    }
+  ],
+  "behaviour_comparison": [
+    {
+      "feature": "download_mb",
+      "label": "Data downloaded",
+      "unit": "MB",
+      "today": 290.88,
+      "personal_median": 5.13,
+      "robust_z": 25.0,
+      "peer_z": 25.0,
+      "ratio": 56.6
+    },
+    {
+      "feature": "upload_mb",
+      "label": "Data uploaded",
+      "unit": "MB",
+      "today": 7.41,
+      "personal_median": 2.92,
+      "robust_z": 0.45,
+      "peer_z": null,
+      "ratio": 2.5
+    },
+    {
+      "feature": "total_events",
+      "label": "Access events",
+      "unit": "events",
+      "today": 83.0,
+      "personal_median": 40.0,
+      "robust_z": 5.8,
+      "peer_z": 5.67,
+      "ratio": 2.1
+    },
+    {
+      "feature": "after_hours_events",
+      "label": "After-hours events",
+      "unit": "events",
+      "today": 44.0,
+      "personal_median": 0.0,
+      "robust_z": 22.0,
+      "peer_z": 22.0,
+      "ratio": null
+    },
+    {
+      "feature": "sensitive_accesses",
+      "label": "Sensitive-resource accesses",
+      "unit": "accesses",
+      "today": 60.0,
+      "personal_median": 27.0,
+      "robust_z": 4.05,
+      "peer_z": 4.59,
+      "ratio": 2.2
+    },
+    {
+      "feature": "failed_logins",
+      "label": "Failed logins",
+      "unit": "attempts",
+      "today": 5.0,
+      "personal_median": 0.0,
+      "robust_z": 5.0,
+      "peer_z": null,
+      "ratio": null
+    },
+    {
+      "feature": "denied_accesses",
+      "label": "Denied access attempts",
+      "unit": "attempts",
+      "today": 10.0,
+      "personal_median": 0.0,
+      "robust_z": 10.0,
+      "peer_z": null,
+      "ratio": null
+    },
+    {
+      "feature": "unique_resources",
+      "label": "Distinct resources",
+      "unit": "resources",
+      "today": 7.0,
+      "personal_median": 4.0,
+      "robust_z": 3.0,
+      "peer_z": null,
+      "ratio": 1.8
+    }
+  ],
+  "activity": {
+    "total_events": 83,
+    "download_mb": 290.88,
+    "upload_mb": 7.41,
+    "external_upload_mb": 0.0,
+    "unique_ips": 2,
+    "unique_locations": 2,
+    "new_ips": "185.208.17.116",
+    "new_locations": "Frankfurt, DE",
+    "new_resources": "db_prod_replica;repo_core_platform;repo_mobile_app",
+    "out_of_role_resources": "db_prod_replica;repo_core_platform;repo_mobile_app",
+    "first_hour": 1,
+    "last_hour": 17
+  },
+  "recommended_actions": [
+    "Pattern consistent with ACCOUNT COMPROMISE (new foreign origin + failed/new-IP signals): prioritise credential reset, session revocation and MFA re-enrolment.",
+    "Open a priority incident and notify the incident-response lead (target: within 1 hour).",
+    "Preserve evidence: export the raw events for this user-day before any remediation.",
+    "With proper authorisation, consider temporarily restricting the account's access to sensitive resources while the review is under way.",
+    "Confirm the login location with the employee (travel records, HR); if unrecognised, reset credentials and revoke active sessions.",
+    "Ask the resource owner whether the employee has a business need for the newly accessed resource(s).",
+    "Review access entitlements: sensitive resources outside the role's permission set were accessed.",
+    "Check for password guessing / credential stuffing; review lockout and MFA status for the account.",
+    "Identify which datasets were downloaded and whether they left the corporate environment.",
+    "Check whether after-hours work was approved or expected (on-call, deadline, travel time zone).",
+    "Verify the new IP address with the employee through a known-good channel.",
+    "Review the activity timeline for signs of scripted or automated access."
+  ],
+  "narrative": "On 2026-10-05, Priya Shetty (EMP031, HR Manager, HR, Pune) generated activity scored 100/100 \u2014 CRITICAL risk \u2014 with HIGH confidence (100%).\n\nThe Isolation Forest model (v2) rated this user-day 100/100, beyond its learned anomaly boundary, contributing 50.0 points. 8 of 9 detection rules fired, contributing 50.0 points (0.5 \u00d7 ML (100.0) + 0.5 \u00d7 Rules (100.0) = 100.0).\n\nEvidence from the rule engine:\n  \u2022 First-time location [HIGH, +25]: First activity ever from: Frankfurt, DE \u2014 outside the home country.\n  \u2022 First-time resource access [HIGH, +20]: First-ever access to 3 resource(s): db_prod_replica, repo_core_platform, repo_mobile_app (3 CONFIDENTIAL/RESTRICTED).\n  \u2022 Sensitive resource access [HIGH, +20]: 14 access(es) to CONFIDENTIAL/RESTRICTED resources outside the role's permission set: db_prod_replica, repo_core_platform, repo_mobile_app.\n  \u2022 Multiple failed login / access attempts [HIGH, +20]: 5 failed login(s) and 10 denied access attempt(s) (personal median 0.0 failures/day).\n  \u2022 Unusual data download volume [MEDIUM, +18]: Downloaded 291 MB in 10 downloads vs a personal median of 5.1 MB/day (robust z = 25.0; role peer z = 25.0).\n  \u2022 Unusual login hours [HIGH, +15]: 44 events between 00:00 and 05:00 (first activity at 01:00); 44 events outside the personal schedule.\n  \u2022 First-time IP address [MEDIUM, +9]: 1 never-before-seen IP address(es): 185.208.17.116.\n  \u2022 Excessive access frequency [MEDIUM, +9]: 83 events vs a personal median of 40 (2.1\u00d7, robust z = 5.8).\n\nCompared with this employee's own history (30 prior active days), the largest deviations were: data downloaded 290.9 MB vs personal median 5.1 (robust z +25.0, peer z +25.0); access events 83.0 events vs personal median 40.0 (robust z +5.8, peer z +5.7); after-hours events 44.0 events vs personal median 0.0 (robust z +22.0, peer z +22.0); sensitive-resource accesses 60.0 accesses vs personal median 27.0 (robust z +4.0, peer z +4.6); failed logins 5.0 attempts vs personal median 0.0 (robust z +5.0); denied access attempts 10.0 attempts vs personal median 0.0 (robust z +10.0); distinct resources 7.0 resources vs personal median 4.0 (robust z +3.0).\n\nConfidence: 4 independent signal families support the verdict (ml, volume, novelty, context); the ML model and rules agree (concordance 1.00); baseline maturity 30 days (reliability 1.00).\n\nThis assessment is decision support for a human analyst, not proof of malicious intent.",
+  "disclaimer": "SentinelLog is decision support. This report highlights evidence for a human analyst; it is not proof of malicious intent. All data in this prototype is SYNTHETIC."
+}

@@ -1,0 +1,11 @@
+# SentinelLog — Python 3.10+ (tested on 3.14.3, Windows 11)
+pandas>=2.2
+numpy>=1.26
+# scikit-learn 1.9.1 is pinned: on Windows with Smart App Control / WDAC, the newer
+# 1.10.0 wheel's compiled DLLs were blocked ("An Application Control policy has blocked this file").
+scikit-learn==1.9.1
+joblib>=1.4
+streamlit>=1.40
+plotly>=5.20
+matplotlib>=3.8
+pytest>=8.0
