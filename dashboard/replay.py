@@ -35,9 +35,17 @@ def render() -> None:
     days = sorted(hold["activity_date"].unique()) or sorted(a["activity_date"].unique())
     # default: the holdout day with the highest-risk incident (most interesting demo)
     best = hold.sort_values("risk_score", ascending=False)["activity_date"].iloc[0] if len(hold) else days[-1]
+    # deep link: ?day=2026-10-08&hour=6 (ignored when not a known day / valid hour)
+    qp = st.query_params
+    if str(qp.get("day", "")) in days:
+        best = str(qp.get("day"))
+    try:
+        start_hour = min(24.0, max(0.0, round(float(qp.get("hour", 12)) * 2) / 2))
+    except ValueError:
+        start_hour = 12.0
     c1, c2, c3 = st.columns([2, 3, 1.4])
     date = c1.selectbox("Day to replay", days, index=days.index(best))
-    hour = c2.slider("Replay clock (hour of day)", 0.0, 24.0, 12.0, step=0.5, format="%.1f h")
+    hour = c2.slider("Replay clock (hour of day)", 0.0, 24.0, start_hour, step=0.5, format="%.1f h")
     play = c3.button("▶ Play full day", type="primary")
     eng = _engine(date)
 

@@ -42,34 +42,25 @@ def render() -> None:
     with c[4]: kpi("Contamination", f"{m['contamination']:.3f}", "config.ISO_CONTAMINATION")
     with c[5]: kpi("Trees / samples", f"{m['n_estimators']} / {m['max_samples']}", f"{len(feats)} input features")
 
-    left, right = st.columns([3, 2])
-    with left:
-        section("Anomaly score distribution (calibrated ML score 0–100)")
-        p = D.predictions()
-        fig = go.Figure()
-        for i, (flag, name) in enumerate(((1, "Training window"), (0, "Holdout window"))):
-            sub = p[p["is_training"] == flag]
-            fig.add_histogram(x=sub["ml_score"], name=f"{name} (n={len(sub):,})", xbins=dict(start=0, end=100, size=5),
-                              histnorm="percent", marker_color=SERIES[i], marker_line=dict(color="#111c33", width=1),
-                              hovertemplate="ML %{x}<br><b>%{y:.1f}%</b> of window<extra></extra>")
-        fig.add_vline(x=config.ML_ANOMALY_BOUNDARY, line=dict(color=RISK_COLORS["CRITICAL"], dash="dot", width=1.5),
-                      annotation_text="decision boundary (50)", annotation_font_color=INK_2)
-        fig.update_layout(barmode="group", bargap=0.15)
-        fig.update_yaxes(type="log", dtick=1, title="% of user-days in window (log)")
-        fig.update_xaxes(title="ML score")
-        st.plotly_chart(style_fig(fig, 300), width="stretch")
-        st.caption(f"Calibration from training scores only: median anomaly {cal['a_median']:.4f} → 0, contamination "
-                   f"boundary → 50, p{cal['top_percentile']} ({cal['a_top']:.4f}) → 100. "
-                   f"{cal['train_anomaly_rate']:.1%} of training days lie beyond the boundary.")
-    with right:
-        section("How Isolation Forest scores a user-day")
-        st.markdown(
-            "1. Build many random trees; each split picks a **random feature** and a **random cut value**.\n"
-            "2. Unusual user-days get **isolated in few splits** → short average path length.\n"
-            "3. Short path ⇒ high anomaly score. **No labels are used** — the model learns what normal looks like.\n"
-            "4. The raw score is calibrated to 0–100 and blended 50/50 with the rule score.")
-        with st.expander(f"Model inputs ({len(feats)})"):
-            st.write(", ".join(f"`{f}`" for f in feats))
+    section("Anomaly score distribution (calibrated ML score 0–100)")
+    p = D.predictions()
+    fig = go.Figure()
+    for i, (flag, name) in enumerate(((1, "Training window"), (0, "Holdout window"))):
+        sub = p[p["is_training"] == flag]
+        fig.add_histogram(x=sub["ml_score"], name=f"{name} (n={len(sub):,})", xbins=dict(start=0, end=100, size=5),
+                          histnorm="percent", marker_color=SERIES[i], marker_line=dict(color="#111c33", width=1),
+                          hovertemplate="ML %{x}<br><b>%{y:.1f}%</b> of window<extra></extra>")
+    fig.add_vline(x=config.ML_ANOMALY_BOUNDARY, line=dict(color=RISK_COLORS["CRITICAL"], dash="dot", width=1.5),
+                  annotation_text="decision boundary (50)", annotation_font_color=INK_2)
+    fig.update_layout(barmode="group", bargap=0.15)
+    fig.update_yaxes(type="log", dtick=1, title="% of user-days in window (log)")
+    fig.update_xaxes(title="ML score")
+    st.plotly_chart(style_fig(fig, 300), width="stretch")
+    st.caption(f"Calibration from training scores only: median anomaly {cal['a_median']:.4f} → 0, contamination "
+               f"boundary → 50, p{cal['top_percentile']} ({cal['a_top']:.4f}) → 100. "
+               f"{cal['train_anomaly_rate']:.1%} of training days lie beyond the boundary.")
+    with st.expander(f"Model inputs ({len(feats)})"):
+        st.write(", ".join(f"`{f}`" for f in feats))
 
     section("Evaluation on the holdout window (synthetic ground truth — labels used for evaluation only)")
     thr = st.slider("Alert threshold (hybrid risk ≥)", 5, 95, int(config.ALERT_THRESHOLD), step=5,

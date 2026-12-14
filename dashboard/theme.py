@@ -51,8 +51,6 @@ h1, h2, h3 {{ letter-spacing: -0.01em; }}
             letter-spacing: .04em; border: 1px solid var(--bc); color: {INK}; background: color-mix(in srgb, var(--bc) 22%, transparent); }}
 .sl-section {{ color: {INK}; font-weight: 650; font-size: 1.02rem; margin: 18px 0 6px 0; display:flex; gap:8px; align-items:center; }}
 .sl-section:before {{ content:""; width:4px; height:16px; background:{ACCENT}; border-radius:2px; display:inline-block; }}
-.sl-banner {{ background: rgba(34,211,238,0.07); border: 1px solid rgba(34,211,238,0.30); color: {INK_2};
-             border-radius: 10px; padding: 8px 14px; font-size: .8rem; margin-bottom: 10px; }}
 .sl-evidence {{ background: {SURFACE_2}; border-left: 3px solid var(--bc); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }}
 .sl-evidence b {{ color: {INK}; }}
 .sl-evidence .cond {{ font-family: ui-monospace, Consolas, monospace; font-size: .74rem; color: {INK_2}; }}

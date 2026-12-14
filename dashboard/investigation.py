@@ -31,6 +31,12 @@ def _mask_ip(ip: str) -> str:
 
 def _pick_target(a: pd.DataFrame) -> tuple[str, str]:
     inc = a[a["risk_score"] >= config.INCIDENT_MIN_SCORE].sort_values("risk_score", ascending=False)
+    # deep link: ?employee=EMP023&date=2026-10-27 (validated against known ids/dates below)
+    qp = st.query_params
+    if "inv_employee" not in st.session_state and qp.get("employee"):
+        st.session_state["inv_employee"] = str(qp.get("employee"))[:16].upper()
+        if qp.get("date"):
+            st.session_state["inv_date"] = str(qp.get("date"))[:10]
     emp = st.session_state.get("inv_employee") or (inc["employee_id"].iloc[0] if len(inc) else a["employee_id"].iloc[0])
     emps = D.employees()
     labels = {r.employee_id: f"{r.employee_id} · {r.name} ({r.role})" for r in emps.itertuples()}

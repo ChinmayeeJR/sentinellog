@@ -12,13 +12,6 @@ def header(eyebrow: str, title: str, subtitle: str = "") -> None:
     st.markdown(f'<div class="sl-eyebrow">{html.escape(eyebrow)}</div>'
                 f'<div class="sl-title">{html.escape(title)}</div>'
                 f'<div class="sl-sub">{html.escape(subtitle)}</div>', unsafe_allow_html=True)
-    synthetic_banner()
-
-
-def synthetic_banner() -> None:
-    st.markdown('<div class="sl-banner">🧪 <b>Prototype on synthetic data.</b> Employees, IP addresses and events are '
-                'simulated; SentinelLog is not connected to any real company system. Scores are decision support for '
-                'human analysts, not verdicts.</div>', unsafe_allow_html=True)
 
 
 def kpi(label: str, value: str, note: str = "", color: str = ACCENT) -> None:
