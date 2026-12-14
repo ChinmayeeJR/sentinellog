@@ -200,3 +200,15 @@ CREATE TABLE IF NOT EXISTS analyst_feedback (
     analyst       TEXT,
     created_at    TEXT NOT NULL
 );
+
+-- Dashboard accounts (role-based access). Passwords stored only as salted PBKDF2-SHA256 hashes.
+CREATE TABLE IF NOT EXISTS app_users (
+    username      TEXT PRIMARY KEY,
+    full_name     TEXT NOT NULL,
+    role          TEXT NOT NULL CHECK (role IN ('admin','employee')),
+    password_salt TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    is_active     INTEGER NOT NULL DEFAULT 1,
+    created_at    TEXT NOT NULL,
+    last_login    TEXT
+);

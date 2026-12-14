@@ -196,7 +196,7 @@ flowchart LR
 
 * **Unsupervised:** `fit()` receives only the feature matrix; labels are not loaded.
 * **Versioning:** each training run creates `vN`; the registry flags exactly one active model;
-  the dashboard can retrain (behind a confirmation + access code) and keeps previous versions.
+  the dashboard can retrain (admins only, behind a confirmation) and keeps previous versions.
 
 ---
 

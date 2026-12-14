@@ -46,7 +46,7 @@ user-day. The dashboard reads these stored predictions; no ML numbers are hard-c
 
 ## Retraining and versioning
 * CLI: `python -m src.train_model --contamination 0.04 --notes "..."` creates v2 and activates it.
-* Dashboard (ML Intelligence → Retrain) is protected by: an access code, a required change note, a confirmation
+* Dashboard (ML Intelligence → Retrain) is protected by: the admin role, a required change note, a confirmation
   checkbox, minimum-row validation, automatic re-scoring and re-evaluation, and kept history with **one-click rollback**.
 * Each version's holdout metrics are stored in `model_metadata.metrics` and charted (performance monitoring).
 

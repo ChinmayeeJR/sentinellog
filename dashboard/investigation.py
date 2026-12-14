@@ -11,6 +11,7 @@ import streamlit as st
 
 import config
 from dashboard import data as D
+from dashboard.auth_ui import current_user
 from dashboard.components import evidence_card, header, kpi, section
 from dashboard.theme import (CONF_COLORS, INK_2, RISK_COLORS, RISK_ICONS, SEQ_BLUE, SERIES, badge,
                              style_fig)
@@ -371,12 +372,14 @@ def _feedback_export(emp_id: str, date: str, report: dict) -> None:
         section("Analyst feedback")
         with st.form("feedback"):
             verdict = st.radio("Verdict", ["TRUE_POSITIVE", "FALSE_POSITIVE", "NEEDS_REVIEW"], horizontal=True)
-            analyst = st.text_input("Analyst name", max_chars=60)
+            me = current_user() or {}
+            analyst = me.get("full_name", "analyst")
+            st.caption(f"Recorded as **{analyst}** (@{me.get('username', '-')})")
             notes = st.text_area("Notes", max_chars=1000)
             if st.form_submit_button("Save verdict", type="primary"):
                 with db_manager.get_connection() as conn:
                     conn.execute("INSERT INTO analyst_feedback(employee_id, activity_date, verdict, notes, analyst, created_at) "
-                                 "VALUES (?,?,?,?,?,?)", (emp_id, date, verdict, notes.strip(), analyst.strip() or "analyst",
+                                 "VALUES (?,?,?,?,?,?)", (emp_id, date, verdict, notes.strip(), analyst,
                                                          datetime.now().isoformat(timespec="seconds")))
                 st.success("Verdict saved — it persists in SQLite and appears in the queue and analytics.")
         fb = D.feedback()

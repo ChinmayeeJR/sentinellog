@@ -15,7 +15,7 @@ st.set_page_config(page_title="SentinelLog · Insider-Threat Risk Engine", page_
                    initial_sidebar_state="expanded")
 
 import config  # noqa: E402
-from dashboard import nav  # noqa: E402
+from dashboard import auth_ui, nav  # noqa: E402
 from dashboard import (analytics, data_management, incidents, intelligence, investigation,  # noqa: E402
                        overview, replay)
 from dashboard import data as D  # noqa: E402
@@ -43,27 +43,37 @@ def ensure_ready() -> bool:
     return False
 
 
-if ensure_ready():
-    pages = {
-        "overview": st.Page(overview.render, title="Security Overview", icon="🛰️", default=True),
-        "incidents": st.Page(incidents.render, title="Incident Queue", icon="🚨", url_path="incidents"),
-        "investigation": st.Page(investigation.render, title="Investigation", icon="🔎", url_path="investigation"),
-        "intelligence": st.Page(intelligence.render, title="ML Intelligence", icon="🧠", url_path="ml-intelligence"),
-        "analytics": st.Page(analytics.render, title="Analytics & Reports", icon="📊", url_path="analytics"),
-        "replay": st.Page(replay.render, title="Live Replay (simulated)", icon="⏯️", url_path="replay"),
-        "data": st.Page(data_management.render, title="Data Management", icon="🗄️", url_path="data"),
-    }
-    nav.PAGES.update(pages)
-    pg = st.navigation({"Monitor": [pages["overview"], pages["incidents"], pages["investigation"]],
-                        "Intelligence": [pages["intelligence"], pages["analytics"], pages["replay"]],
-                        "Administration": [pages["data"]]})
-    with st.sidebar:
-        st.markdown("### 🛡️ SentinelLog")
-        st.caption("The insider-threat and data-access risk engine")
-        m = D.active_model()
-        if m is not None:
-            st.markdown(f'<div style="color:{INK_2};font-size:.8rem">Model <b>{m["model_version"]}</b> · '
-                        f'Isolation Forest<br>Hybrid = {config.W_ML} × ML + {config.W_RULES} × Rules<br>'
-                        f'Alert threshold ≥ {config.ALERT_THRESHOLD}</div>', unsafe_allow_html=True)
-        st.caption("Local-first · no cloud · synthetic data")
-    pg.run()
+user = auth_ui.current_user() if ensure_ready() else None
+if user is None:
+    auth_ui.login_page()
+    st.stop()
+
+admin = user["role"] == "admin"
+pages = {
+    "overview": st.Page(overview.render, title="Security Overview", icon="🛰️", default=True),
+    "incidents": st.Page(incidents.render, title="Incident Queue", icon="🚨", url_path="incidents"),
+    "investigation": st.Page(investigation.render, title="Investigation", icon="🔎", url_path="investigation"),
+    "intelligence": st.Page(intelligence.render, title="ML Intelligence", icon="🧠", url_path="ml-intelligence"),
+    "analytics": st.Page(analytics.render, title="Analytics & Reports", icon="📊", url_path="analytics"),
+    "replay": st.Page(replay.render, title="Live Replay (simulated)", icon="⏯️", url_path="replay"),
+}
+groups = {"Monitor": [pages["overview"], pages["incidents"], pages["investigation"]],
+          "Intelligence": [pages["intelligence"], pages["analytics"], pages["replay"]]}
+if admin:  # role-based access: admin-only pages are not even registered for employees
+    pages["data"] = st.Page(data_management.render, title="Data Management", icon="🗄️", url_path="data")
+    pages["users"] = st.Page(auth_ui.users_page, title="User Management", icon="👥", url_path="users")
+    groups["Administration"] = [pages["data"], pages["users"]]
+nav.PAGES.update(pages)
+pg = st.navigation(groups)
+with st.sidebar:
+    st.markdown("### 🛡️ SentinelLog")
+    st.caption("The insider-threat and data-access risk engine")
+    m = D.active_model()
+    if m is not None:
+        st.markdown(f'<div style="color:{INK_2};font-size:.8rem">Model <b>{m["model_version"]}</b> · '
+                    f'Isolation Forest<br>Hybrid = {config.W_ML} × ML + {config.W_RULES} × Rules<br>'
+                    f'Alert threshold ≥ {config.ALERT_THRESHOLD}</div>', unsafe_allow_html=True)
+    st.caption("Local-first · no cloud · synthetic data")
+    st.divider()
+    auth_ui.sidebar_account(user)
+pg.run()

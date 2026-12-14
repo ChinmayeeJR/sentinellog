@@ -1,7 +1,6 @@
 """Page 4 — ML Intelligence: model card, evaluation at an adjustable threshold, registry, retraining."""
 from __future__ import annotations
 
-import hmac
 import json
 
 import numpy as np
@@ -11,6 +10,7 @@ import streamlit as st
 
 import config
 from dashboard import data as D
+from dashboard.auth_ui import is_admin
 from dashboard.components import header, kpi, section
 from dashboard.theme import INK_2, RISK_COLORS, SEQ_BLUE, SERIES, style_fig
 from database import db_manager
@@ -125,7 +125,8 @@ def render() -> None:
                    "numbers as an upper bound. See docs/EVALUATION_REPORT.md.")
 
     _registry()
-    _retrain()
+    if is_admin():  # employees see the registry but cannot retrain or roll back
+        _retrain()
 
 
 def _registry() -> None:
@@ -151,19 +152,18 @@ def _registry() -> None:
 
 
 def _retrain() -> None:
-    section("Retrain the model (gated)")
+    section("Retrain the model (admins only)")
     with st.form("retrain"):
-        c1, c2, c3 = st.columns(3)
+        c1, c2 = st.columns(2)
         cont = c1.number_input("Contamination", 0.005, 0.2, float(config.ISO_CONTAMINATION), step=0.005, format="%.3f")
         trees = c2.number_input("Trees (n_estimators)", 50, 1000, int(config.ISO_N_ESTIMATORS), step=50)
-        code = c3.text_input("Admin access code", type="password")
         note = st.text_input("Change note (required)", max_chars=200)
         confirm = st.checkbox("I understand this trains a new version, activates it and re-scores every user-day. "
                               "Previous versions remain available for rollback.")
         go_ = st.form_submit_button("Train & activate new version", type="primary")
     if go_:
-        if not hmac.compare_digest(code.encode(), config.ADMIN_ACCESS_CODE.encode()):
-            st.error("Invalid access code.")
+        if not is_admin():
+            st.error("Admins only.")
         elif not confirm or not note.strip():
             st.error("Confirm the checkbox and enter a change note.")
         else:
@@ -186,10 +186,9 @@ def _retrain() -> None:
     if len(ms) > 1:
         with st.expander("Roll back to a previous version"):
             v = st.selectbox("Version", list(ms["model_version"]))
-            code = st.text_input("Admin access code ", type="password", key="rb_code")
             if st.button("Activate & re-score"):
-                if not hmac.compare_digest(code.encode(), config.ADMIN_ACCESS_CODE.encode()):
-                    st.error("Invalid access code.")
+                if not is_admin():
+                    st.error("Admins only.")
                 else:
                     from src import anomaly_detection as ad
                     from src.evaluation import evaluate_and_store

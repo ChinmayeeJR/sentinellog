@@ -1,7 +1,6 @@
-"""Page 6 — Data Management (access-gated): uploads, validation, ingestion, pipeline, rule configuration."""
+"""Page 6 — Data Management (admins only): uploads, validation, ingestion, pipeline, rule configuration."""
 from __future__ import annotations
 
-import hmac
 import json
 
 import pandas as pd
@@ -9,6 +8,7 @@ import streamlit as st
 
 import config
 from dashboard import data as D
+from dashboard.auth_ui import require_admin
 from dashboard.components import header, section, status_row
 from database import db_manager
 from src.ingestion import DataFrameLogSource, ingest, validate_upload
@@ -35,18 +35,7 @@ def _mask(df: pd.DataFrame) -> pd.DataFrame:
 def render() -> None:
     header("Administration", "Data Management",
            "Ingest and validate access logs, monitor data health and run the detection pipeline.")
-    if not st.session_state.get("admin_ok"):
-        with st.form("gate"):
-            st.markdown("This area can change data and models. Enter the admin access code "
-                        "(set `SENTINELLOG_ADMIN_CODE`; demo default documented in the README).")
-            code = st.text_input("Access code", type="password")
-            if st.form_submit_button("Unlock"):
-                if hmac.compare_digest(code.encode(), config.ADMIN_ACCESS_CODE.encode()):
-                    st.session_state["admin_ok"] = True
-                    st.rerun()
-                else:
-                    st.error("Invalid access code.")
-        st.caption("Note: this is a prototype gate, not production authentication.")
+    if not require_admin():  # role-based access: admins only
         return
 
     counts = D.counts()

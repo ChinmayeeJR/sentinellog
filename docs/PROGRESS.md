@@ -12,12 +12,12 @@ Build date: 2026-12-12. Environment: Windows 11, Python 3.14.3, scikit-learn 1.9
 | 6 Rules | Done | `src/rules.py` | 386 hits; per-rule unit tests |
 | 7 Hybrid and confidence | Done | `src/risk_scoring.py`, `src/confidence.py` | Band tests |
 | 8 Explainability | Done | `src/explainability.py` | Reports exported to `reports/investigations/` |
-| 9 Database | Done | `database/` | 14 tables; integrity report clean; restart persistence |
+| 9 Database | Done | `database/` | 15 tables (incl. accounts); integrity report clean; restart persistence |
 | 10 Dashboard | Done | `app.py`, `dashboard/` | AppTest for 7 pages; screenshots reviewed |
 | Advanced: replay, drift, role comparison, threshold, feedback, reports, rule config, retrain/rollback, model performance history | Done | `src/replay.py`, dashboard pages | Replay at 24:00 equals the batch scores (test) |
 | Evaluation | Done | `src/evaluation.py` | `docs/EVALUATION_REPORT.md` |
 | CERT pipeline | Implemented; **not run on real data** (data unavailable) | `src/cert_pipeline.py` | Format-fixture test |
-| Docs and tests | Done | `docs/`, `tests/` | 49 passed (`-W error::DeprecationWarning`) |
+| Docs and tests | Done | `docs/`, `tests/` | 66 passed (`-W error::DeprecationWarning`) |
 
 ## End-to-end verification (fresh build)
 1. `pip install -r requirements.txt` into a clean venv.
@@ -58,4 +58,4 @@ repeated attempts 1/3, first-time resource 0/3.
   sequence-aware model and peer-group novelty.
 * Synthetic scenarios are partly shaped like the rules, so rules-only ranking is optimistic. Real-data validation is required.
 * The CERT pipeline awaits the dataset.
-* Single-user local app: the admin gate is a shared code, not real authentication. Add SSO and RBAC before any deployment.
+* Local accounts with two roles (admin / employee), salted PBKDF2 hashes and a per-session lockout after 5 failed sign-ins. Not production auth: no e-mail verification, password reset, MFA or SSO.

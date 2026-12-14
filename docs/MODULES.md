@@ -6,7 +6,7 @@ This is a short tour for team members: what each file does, and the functions yo
 | Module | Purpose | Key API |
 |---|---|---|
 | `config.py` | Every path, parameter, threshold and weight, validated at import | `validate_config()`, `risk_category(score)`, `confidence_label(score)`, `RULES`, `MODEL_FEATURES`, `RISK_BANDS` |
-| `database/schema.sql` | 14-table schema | — |
+| `database/schema.sql` | 15-table schema (incl. `app_users` accounts) | — |
 | `database/db_manager.py` | Safe SQLite access | `connect()`, `get_connection()` (commits or rolls back), `init_db()`, `write_frame(df, table, mode)`, `read_sql(sql, params)`, `table_counts()`, `clear_derived()`, `db_ready()`, `integrity_report()` |
 
 ## Data layer
@@ -25,6 +25,7 @@ This is a short tour for team members: what each file does, and the functions yo
 | `src/rules.py` | The 9 explainable rules and overrides | `evaluate_rules(row) → [RuleHit]`, `rule_score(hits)`, `apply_rules(features)`, `effective_rules()`, `save_overrides(dict)`, `reset_overrides()` |
 | `src/risk_scoring.py` | Hybrid score and category | `hybrid_score(ml, rules)`, `assess(features, predictions, hits)` |
 | `src/confidence.py` | Confidence, independent of risk | `signal_families(...)`, `confidence_components(...)`, `compute_confidence(...)` |
+| `src/auth.py` | Local accounts and roles (admin / employee), salted PBKDF2 hashes | `create_user(...)`, `authenticate(u, pw)`, `get_user`, `list_users`, `update_user(role=, is_active=)`, `delete_user`, `change_password` |
 | `src/explainability.py` | Narratives, evidence, actions and exports | `build_report(...)`, `narrative(report)`, `recommended_actions(report)`, `report_to_markdown`, `report_to_pdf_bytes`, `report_json` |
 
 ## Orchestration
@@ -39,7 +40,7 @@ This is a short tour for team members: what each file does, and the functions yo
 | `src/logging_setup.py` | Rotating log and UTF-8 console | `setup_logging()` |
 
 ## Dashboard
-`app.py` sets up navigation and first-run bootstrapping. Pages live in `dashboard/`: `overview.py`, `incidents.py`,
+`app.py` sets up sign-in, role-based navigation and first-run bootstrapping (`dashboard/auth_ui.py`: login, sign-up, User Management). Pages live in `dashboard/`: `overview.py`, `incidents.py`,
 `investigation.py`, `intelligence.py`, `analytics.py`, `replay.py` and `data_management.py`. Shared pieces are
 `theme.py` (styling and palette), `components.py` (header, KPI and evidence cards), `data.py` (cached DB loaders)
 and `nav.py`.
@@ -49,7 +50,7 @@ CSV/DB/JSONL → `ingestion.ingest` → `access_logs` → `features` + `baseline
 `anomaly_detection.predict` and `rules.apply_rules` → `risk_scoring.assess` + `confidence` → `explainability` →
 `risk_assessments` / `investigation_reports` → dashboard. Labels branch off only into `evaluation`.
 
-## Tests (`tests/`, 49 tests)
+## Tests (`tests/`, 66 tests)
 * `test_data_and_ingestion.py`: generator determinism, label separation, cleaning and rejection, de-duplication, upload validation
 * `test_engines.py`: robust z (zero MAD), rules, hybrid bands, confidence, narratives
 * `test_model_pipeline.py`: training refuses labels, a source scan for label leakage, checksum tamper detection, replay = batch at 24:00, the CERT format fixture

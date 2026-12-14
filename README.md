@@ -55,14 +55,28 @@ python -m src.run_pipeline        # score all user-days, rules, risk, confidence
 # 3. Launch the analyst dashboard
 streamlit run app.py              # http://localhost:8501
 
-# 4. Tests (49 tests: engines, leakage guard, persistence, uploads, CERT mapping, every dashboard page)
+# 4. Tests (66 tests: engines, leakage guard, persistence, uploads, CERT mapping, accounts/roles, every dashboard page)
 python -m pytest tests -q
 ```
 
 If you skip step 2, `streamlit run app.py` **bootstraps itself** on first launch (about 30–60 s).
-The demo access code for the gated admin actions (Data Management, retraining) is `sentinel-admin`.
-Override it with the environment variable `SENTINELLOG_ADMIN_CODE`. This is a prototype gate, not
-production authentication.
+### Sign-in and roles
+
+The dashboard opens on a sign-in page. Accounts live in the local SQLite database (`app_users`);
+passwords are stored only as salted PBKDF2-SHA256 hashes.
+
+| Role | Can do |
+|---|---|
+| **Employee** | Security Overview, Incident Queue, Investigation (and record verdicts under their own name), ML Intelligence (view only), Analytics, Replay |
+| **Admin** | Everything above, plus Data Management (uploads, pipeline, rules), model retrain/rollback and User Management |
+
+* **Default admin:** username `admin`, password `sentinel-admin` (created automatically when no admin exists).
+* **Sign up:** anyone can create an account from the *Create account* tab; it becomes an **Employee**.
+  Entering the admin invite code at sign-up makes it an **Admin**; admins can also promote, disable or delete accounts.
+* The default admin password and the invite code are both the value of the environment variable / Streamlit
+  secret `SENTINELLOG_ADMIN_CODE` (default `sentinel-admin`). **Set your own value before sharing a deployed link.**
+* Rebuilding the database (`python -m src.run_pipeline`, or a cold restart on Streamlit Community Cloud) also
+  resets accounts. This is prototype authentication: no e-mail verification, password reset or MFA.
 
 ---
 

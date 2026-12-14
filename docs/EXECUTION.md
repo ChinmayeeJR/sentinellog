@@ -10,7 +10,7 @@ All commands run from the project root.
 | `streamlit run app.py` | Analyst dashboard (self-bootstraps if no DB exists) | http://localhost:8501 |
 | `python -m src.cert_pipeline [--max-users 200] [--with-http]` | Runs SentinelLog on CERT r4.2 files placed in `data/external/cert/` | `data/processed/cert_risk_assessments.csv`, `reports/cert_summary.json` |
 | `python -m src.make_live_demo [--reset]` | Writes a one-day CSV for a live upload demo (one simulated attack, five ordinary days, three bad rows); `--reset` removes all uploaded batches and re-scores | `data/demo/live_demo_upload.csv`, `data/demo/LIVE_DEMO_SCENARIO.md` |
-| `python -m pytest tests -q` | 49 tests (the dashboard and replay tests use the scored DB) | — |
+| `python -m pytest tests -q` | 66 tests (the dashboard and replay tests use the scored DB) | — |
 
 ## Typical flows
 

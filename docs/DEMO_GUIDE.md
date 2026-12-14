@@ -8,7 +8,7 @@ another seed, the names and dates change; pick the equivalent cases from the Inc
 python -m src.generate_data && python -m src.train_model && python -m src.run_pipeline
 streamlit run app.py
 ```
-Open http://localhost:8501. Keep the admin code `sentinel-admin` ready (or the value of `SENTINELLOG_ADMIN_CODE`).
+Open http://localhost:8501 and sign in as `admin` / `sentinel-admin` (or your `SENTINELLOG_ADMIN_CODE`). To show role-based access, create an Employee account on the *Create account* tab and sign in with it: Data Management and User Management disappear.
 Have `tests/` passing (`python -m pytest -q`) in case a judge asks.
 
 **Say up front:** *"Everything you see is synthetic data from a simulated company of 60 employees and 90 days.
@@ -64,7 +64,7 @@ It is clearly labelled, and it is not connected to real systems."*
 Prepare once: `python -m src.make_live_demo` writes `data/demo/live_demo_upload.csv` (228 rows for 2026-11-02, one
 week after the synthetic period). `data/demo/LIVE_DEMO_SCENARIO.md` names who is inside.
 
-* Data Management → admin code → *Upload & validate CSV* → choose the file. Show: 228 received, 225 valid,
+* Data Management (signed in as admin) → *Upload & validate CSV* → choose the file. Show: 228 received, 225 valid,
   **2 rejected with reasons** (invalid timestamp, invalid IP), 1 duplicate skipped.
 * Click *Ingest*, then *Run detection pipeline* → *Rebuild features & re-score* (about 10 s on this laptop).
 * Incident Queue → search **EMP032 (Pooja Joshi, Sales Executive)**: 2026-11-02 is **CRITICAL 100**, with all 9 rules.
